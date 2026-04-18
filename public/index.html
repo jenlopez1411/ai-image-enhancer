@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Image Enhancer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header>
+      <h1>AI Image Enhancer</h1>
+      <p>Upload a photo and let Claude analyze and enhance it automatically</p>
+    </header>
+
+    <!-- Upload Section -->
+    <section class="upload-section">
+      <div class="dropzone" id="dropzone">
+        <div class="dropzone-icon">↑</div>
+        <p class="dropzone-label">Drop your image here or <span class="browse-link">browse</span></p>
+        <p class="dropzone-hint">JPEG, PNG, WebP · Max 10MB</p>
+        <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp">
+      </div>
+    </section>
+
+    <!-- Processing State -->
+    <section class="processing-section" id="processing-section" style="display:none">
+      <div class="spinner"></div>
+      <p class="processing-label" id="processing-label">Uploading image...</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results-section" style="display:none">
+
+      <!-- AI Analysis Card -->
+      <div class="analysis-card">
+        <div class="analysis-icon">✦</div>
+        <div class="analysis-text">
+          <p class="analysis-label">Claude's analysis</p>
+          <p class="analysis-content" id="analysis-content"></p>
+        </div>
+      </div>
+
+      <div class="enhancement-badge" id="enhancement-badge"></div>
+
+      <!-- Before / After Comparison -->
+      <div class="compare-container">
+        <div class="compare-wrap" id="compare-wrap">
+          <img id="img-before" src="" alt="Original">
+          <img id="img-after" src="" alt="Enhanced">
+          <div class="divider" id="divider">
+            <div class="divider-handle">⇔</div>
+          </div>
+          <span class="compare-label before-label">Before</span>
+          <span class="compare-label after-label">After</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions">
+        <button class="btn secondary" id="btn-new">Enhance another photo</button>
+        <a class="btn primary" id="btn-download" download="enhanced.jpg">Download</a>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
